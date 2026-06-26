@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday — A Special Surprise</title>
+
+<!-- Bootstrap 5 -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+
+<style>
+  body {
+    background: linear-gradient(160deg, var(--plum-950) 0%, var(--plum-900) 50%, var(--plum-800) 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 20px;
+    overflow-x: hidden;
+  }
+  [data-theme="light"] body {
+    background: linear-gradient(160deg, #fff7ef 0%, #fdeee0 60%, #ffe6cf 100%);
+  }
+  .surprise-container {
+    max-width: 800px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+  }
+  .surprise-title-wrap {
+    margin-bottom: 30px;
+  }
+  .surprise-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(2.4rem, 7vw, 4.8rem);
+    background: linear-gradient(135deg, var(--gold) 0%, var(--rose) 45%, var(--lavender) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 30px rgba(244,208,63,0.35));
+    animation: shimmer 5s linear infinite;
+    margin-bottom: 10px;
+  }
+  .surprise-subtitle {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+  }
+  .video-card {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 2px solid var(--gold);
+    box-shadow: 0 30px 90px rgba(0,0,0,0.55), 0 0 50px rgba(244,208,63,0.15);
+    margin-bottom: 36px;
+    background: #0b0512;
+    transition: var(--transition);
+  }
+  .video-card:hover {
+    box-shadow: 0 40px 100px rgba(255,111,165,0.25), var(--shadow-glow);
+    border-color: var(--rose);
+  }
+  .surprise-video {
+    width: 100%;
+    display: block;
+    max-height: 60vh;
+    object-fit: contain;
+  }
+  .audio-indicator {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(23,12,38,0.78);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    padding: 8px 16px;
+    border-radius: 30px;
+    color: var(--gold);
+    font-size: 0.85rem;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 10;
+    transition: opacity 0.5s ease;
+  }
+  .audio-indicator.hidden {
+    opacity: 0;
+  }
+  .wish-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 40px 36px;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.25);
+    margin-bottom: 36px;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition);
+  }
+  .wish-card::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(255,111,165,0.06), transparent 70%);
+    pointer-events: none;
+  }
+  .wish-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--rose);
+    box-shadow: 0 20px 60px rgba(255,111,165,0.25);
+  }
+  .wish-card-decor {
+    color: var(--gold);
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+  }
+  .wish-card-decor.bottom {
+    margin-top: 16px;
+    margin-bottom: 0;
+  }
+  .wish-text {
+    font-size: 1.08rem;
+    line-height: 1.95;
+    color: var(--text);
+    font-weight: 300;
+  }
+  .btn-wrapper {
+    margin-top: 20px;
+  }
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 36px;
+    border-radius: 50px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    text-transform: uppercase;
+    font-size: 0.88rem;
+    letter-spacing: 0.1em;
+  }
+  .back-btn:hover {
+    background: linear-gradient(135deg, var(--gold), var(--rose));
+    color: var(--plum-950);
+    border-color: transparent;
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-glow);
+  }
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confettiCanvas"></canvas>
+
+<!-- Theme toggle float (matching dashboard theme control) -->
+<div class="control-bar">
+  <button id="themeToggle" class="ctrl-btn" aria-label="Toggle theme" title="Toggle theme">
+    <i class="fa-solid fa-moon"></i>
+  </button>
+</div>
+
+<div class="surprise-container">
+  <div class="surprise-title-wrap">
+    <h1 class="surprise-title" data-i18n="surpriseMsgTitle">🎉 Happy Birthday, Beautiful Soul! 🎉</h1>
+    <p class="surprise-subtitle">A special video dedication just for you</p>
+  </div>
+  
+  <div class="video-card">
+    <video id="surpriseVideo" src="WhatsApp Video 2026-06-24 at 11.45.41 AM.mp4" controls autoplay loop playsinline class="surprise-video" muted></video>
+    <div id="audioIndicator" class="audio-indicator">
+      <i class="fa-solid fa-volume-xmark"></i> Tap anywhere to play sound
+    </div>
+  </div>
+  
+  <div class="wish-card">
+    <div class="wish-card-decor">✦ 🌟 ✦</div>
+    <p class="wish-text">
+      On this beautiful day, I want to say how incredibly grateful I am to have you in my life. You are the kindest, funniest, and most supportive best friend anyone could ever ask for. Your presence makes my world brighter and filled with joy. Thank you for all the laughs, the late-night conversations, and the unforgettable memories we have shared so far. I hope this video brings a smile to your face, and I wish you a year filled with happiness, success, health, and all the dreams your heart desires. Happy Birthday, my forever favorite person! 💖
+    </p>
+    <div class="wish-card-decor bottom">✦ 🌟 ✦</div>
+  </div>
+  
+  <div class="btn-wrapper">
+    <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Celebration</a>
+  </div>
+</div>
+
+<script>
+  // Confetti overlay on page load
+  const canvas = document.getElementById('confettiCanvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  const colors = ['#f4d03f', '#ff6fa5', '#c89bff', '#9bd1ff', '#fff8f0'];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function spawnConfetti() {
+    for (let i = 0; i < 160; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 200,
+        size: Math.random() * 8 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: Math.random() * 3 + 2,
+        speedX: (Math.random() - 0.5) * 3,
+        rotation: Math.random() * 360,
+        rotationSpeed: (Math.random() - 0.5) * 10,
+        shape: Math.random() > 0.5 ? 'rect' : 'circle',
+        life: 0,
+        maxLife: 220 + Math.random() * 100
+      });
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      p.x += p.speedX;
+      p.y += p.speedY;
+      p.rotation += p.rotationSpeed;
+      p.life++;
+
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rotation * Math.PI / 180);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = Math.max(0, 1 - p.life / p.maxLife);
+      if (p.shape === 'rect') {
+        ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size * 0.6);
+      } else {
+        ctx.beginPath();
+        ctx.arc(0, 0, p.size/2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    });
+
+    particles = particles.filter(p => p.life < p.maxLife && p.y < canvas.height + 50);
+    requestAnimationFrame(animate);
+  }
+
+  spawnConfetti();
+  animate();
+
+  // Try to play unmuted automatically when the user clicks anywhere on the screen
+  const video = document.getElementById('surpriseVideo');
+  const audioIndicator = document.getElementById('audioIndicator');
+
+  function enableSound() {
+    video.muted = false;
+    audioIndicator.classList.add('hidden');
+    video.play().catch(err => console.log("Play failed: ", err));
+  }
+
+  // Try unmuting immediately on user interaction
+  document.body.addEventListener('click', enableSound, { once: true });
+  document.body.addEventListener('touchstart', enableSound, { once: true });
+
+  // Load and apply theme from parent page config
+  const root = document.documentElement;
+  const themeToggle = document.getElementById('themeToggle');
+
+  function setTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+    themeToggle.innerHTML = theme === 'light'
+      ? '<i class="fa-solid fa-sun"></i>'
+      : '<i class="fa-solid fa-moon"></i>';
+  }
+
+  // Load saved theme or default to parent page settings
+  const savedTheme = localStorage.getItem('theme') || 'dark';
+  setTheme(savedTheme);
+
+  themeToggle.addEventListener('click', () => {
+    const newTheme = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    setTheme(newTheme);
+  });
+</script>
+</body>
+</html>

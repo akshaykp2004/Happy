@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday — To My Amazing Best Friend</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&display=swap"
+    rel="stylesheet">
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- SVG Symbol Sheet for Realism Toppings -->
+  <svg style="display: none;">
+    <defs>
+      <radialGradient id="straw-grad" cx="40%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#ff6b6b" />
+        <stop offset="65%" stop-color="#d50000" />
+        <stop offset="100%" stop-color="#7a0000" />
+      </radialGradient>
+      <radialGradient id="cream-grad" cx="35%" cy="30%" r="65%">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="65%" stop-color="#fdfbf7" />
+        <stop offset="100%" stop-color="#d5cdbe" />
+      </radialGradient>
+      <linearGradient id="base-drip-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="100%" stop-color="#eae5d8" />
+      </linearGradient>
+      <linearGradient id="middle-drip-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#e53935" />
+        <stop offset="100%" stop-color="#8e0000" />
+      </linearGradient>
+      <linearGradient id="top-drip-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#3d2314" />
+        <stop offset="100%" stop-color="#110501" />
+      </linearGradient>
+    </defs>
+    <!-- 3D Piped Cream Swirl -->
+    <g id="svg-cream">
+      <path
+        d="M 10,2 C 12,2 14,4 14,6 C 16,6 18,8 18,10 C 18,13 15,16 10,16 C 5,16 2,13 2,10 C 2,8 4,6 6,6 C 6,4 8,2 10,2 Z"
+        fill="url(#cream-grad)" filter="drop-shadow(0 1.5px 1.5px rgba(0,0,0,0.12))" />
+      <path d="M 10,2 C 10,5 8,8 6,10 C 8,11 11,9 12,7 C 11,5 11,3 10,2 Z" fill="#ffffff" opacity="0.65" />
+      <path d="M 10,2 C 11,5 13,8 14,10 C 12,11 9,10 8,8" fill="none" stroke="#eadecc" stroke-width="0.5"
+        opacity="0.5" />
+    </g>
+    <!-- 3D Strawberry Slice -->
+    <g id="svg-strawberry">
+      <!-- Green leaf crown -->
+      <path d="M 12,4 C 10,0 8,1.5 8,3.5 C 9.5,4 11,5 12,5 C 13,5 14.5,4 16,3.5 C 16,1.5 14,0 12,4 Z" fill="#2e7d32" />
+      <!-- Red strawberry body -->
+      <path d="M 12,4 C 17.5,4 21,7.5 19.5,17 C 18,24.5 14,27 12,27 C 10,27 6,24.5 4.5,17 C 3,7.5 6.5,4 12,4 Z"
+        fill="url(#straw-grad)" filter="drop-shadow(0 2px 2px rgba(0,0,0,0.22))" />
+      <!-- Yellow seed specks -->
+      <circle cx="8" cy="10" r="0.6" fill="#ffeb3b" />
+      <circle cx="16" cy="10" r="0.6" fill="#ffeb3b" />
+      <circle cx="12" cy="13" r="0.6" fill="#ffeb3b" />
+      <circle cx="7" cy="16" r="0.6" fill="#ffeb3b" />
+      <circle cx="17" cy="16" r="0.6" fill="#ffeb3b" />
+      <circle cx="12" cy="19" r="0.6" fill="#ffeb3b" />
+      <circle cx="9" cy="22" r="0.6" fill="#ffeb3b" />
+      <circle cx="15" cy="22" r="0.6" fill="#ffeb3b" />
+    </g>
+  </svg>
+
+  <!-- ===== Floating Controls ===== -->
+  <div class="control-bar">
+    <button id="themeToggle" class="ctrl-btn" aria-label="Toggle theme" title="Toggle theme">
+      <i class="fa-solid fa-moon"></i>
+    </button>
+    <button id="langToggle" class="ctrl-btn" aria-label="Toggle language / RTL" title="Toggle Arabic / RTL">
+      <span class="lang-label">EN</span>
+    </button>
+  </div>
+
+  <!-- ===== Music Player ===== -->
+  <div class="music-player" id="musicPlayer">
+    <button id="musicToggle" class="music-btn" aria-label="Play birthday melody">
+      <i class="fa-solid fa-play"></i>
+    </button>
+    <div class="music-info">
+      <span class="music-title" data-i18n="musicTitle">Birthday Melody</span>
+      <div class="music-bars">
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+    <audio id="bgAudio" loop preload="none">
+      <source
+        src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_d1718ab41b.mp3?filename=happy-birthday-110770.mp3"
+        type="audio/mpeg">
+    </audio>
+  </div>
+
+  <!-- Particle / canvas layers -->
+  <canvas id="confettiCanvas"></canvas>
+  <canvas id="fireworksCanvas"></canvas>
+  <div class="stars-layer" id="starsLayer"></div>
+  <div class="balloons-layer" id="balloonsLayer"></div>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <p class="eyebrow reveal" data-i18n="eyebrow">A Little Celebration, Just For You</p>
+      <h1 class="hero-title reveal-delay-1" data-i18n="heroTitle">Happy Birthday</h1>
+      <p class="hero-subtitle reveal-delay-2" data-i18n="heroSubtitle">To My Amazing Best Friend</p>
+
+      <div class="hero-cake reveal-delay-3" id="heroCake">
+        <div class="cake-illustration">
+          <div class="flame f1"></div>
+          <div class="flame f2"></div>
+          <div class="flame f3"></div>
+
+          <div class="candle c1">
+            <div class="candle-top"></div>
+            <div class="candle-drip"></div>
+            <div class="wick"></div>
+          </div>
+          <div class="candle c2">
+            <div class="candle-top"></div>
+            <div class="candle-drip"></div>
+            <div class="wick"></div>
+          </div>
+          <div class="candle c3">
+            <div class="candle-top"></div>
+            <div class="candle-drip"></div>
+            <div class="wick"></div>
+          </div>
+
+          <div class="cake-top">
+            <div class="tier-top">
+              <div class="cream-dollop c-d1"><svg viewBox="0 0 20 20">
+                  <use href="#svg-cream" />
+                </svg></div>
+              <div class="cream-dollop c-d2"><svg viewBox="0 0 20 20">
+                  <use href="#svg-cream" />
+                </svg></div>
+              <div class="cream-dollop c-d3"><svg viewBox="0 0 20 20">
+                  <use href="#svg-cream" />
+                </svg></div>
+            </div>
+            <div class="tier-front"></div>
+            <div class="tier-drips">
+              <svg class="drip-svg" viewBox="0 0 100 30" preserveAspectRatio="none">
+                <path
+                  d="M 0,0 L 100,0 L 100,8 C 95,8 94,18 92,18 C 90,18 89,8 84,8 C 79,8 78,24 76,24 C 74,24 73,8 68,8 C 63,8 62,14 60,14 C 58,14 57,8 52,8 C 47,8 46,28 44,28 C 42,28 41,8 36,8 C 31,8 30,18 28,18 C 26,18 25,8 20,8 C 15,8 14,22 12,22 C 10,22 9,8 4,8 L 0,8 Z"
+                  fill="url(#top-drip-grad)" />
+              </svg>
+            </div>
+          </div>
+          <div class="cake-middle">
+            <div class="tier-top">
+              <div class="strawberry s1"><svg viewBox="0 0 24 28">
+                  <use href="#svg-strawberry" />
+                </svg></div>
+              <div class="strawberry s2"><svg viewBox="0 0 24 28">
+                  <use href="#svg-strawberry" />
+                </svg></div>
+            </div>
+            <div class="tier-front"></div>
+            <div class="tier-drips">
+              <svg class="drip-svg" viewBox="0 0 100 30" preserveAspectRatio="none">
+                <path
+                  d="M 0,0 L 100,0 L 100,8 C 95,8 94,18 92,18 C 90,18 89,8 84,8 C 79,8 78,24 76,24 C 74,24 73,8 68,8 C 63,8 62,14 60,14 C 58,14 57,8 52,8 C 47,8 46,28 44,28 C 42,28 41,8 36,8 C 31,8 30,18 28,18 C 26,18 25,8 20,8 C 15,8 14,22 12,22 C 10,22 9,8 4,8 L 0,8 Z"
+                  fill="url(#middle-drip-grad)" />
+              </svg>
+            </div>
+          </div>
+          <div class="cake-base">
+            <div class="tier-top"></div>
+            <div class="tier-front">
+              <div class="gold-flakes"></div>
+            </div>
+            <div class="tier-drips">
+              <svg class="drip-svg" viewBox="0 0 100 30" preserveAspectRatio="none">
+                <path
+                  d="M 0,0 L 100,0 L 100,8 C 95,8 94,18 92,18 C 90,18 89,8 84,8 C 79,8 78,24 76,24 C 74,24 73,8 68,8 C 63,8 62,14 60,14 C 58,14 57,8 52,8 C 47,8 46,28 44,28 C 42,28 41,8 36,8 C 31,8 30,18 28,18 C 26,18 25,8 20,8 C 15,8 14,22 12,22 C 10,22 9,8 4,8 L 0,8 Z"
+                  fill="url(#base-drip-grad)" />
+              </svg>
+            </div>
+          </div>
+          <div class="cake-plate">
+            <div class="plate-top"></div>
+            <div class="plate-base"></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="hero-message reveal-delay-4" data-i18n="heroMessage">
+        Every year I get to know you is a gift in itself. Today, the world celebrates the person who makes mine brighter
+        — Happy Birthday, my forever favorite person.
+      </p>
+
+      <a href="#surprise" class="surprise-btn reveal-delay-5" data-i18n="openSurprise">
+        <span data-i18n="openSurpriseText">Open Your Surprise</span>
+        <i class="fa-solid fa-gift"></i>
+      </a>
+
+      <div class="scroll-cue reveal-delay-5">
+        <span data-i18n="scrollDown">Scroll to begin the journey</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BIRTHDATE SECTION ===== -->
+  <section class="section birthday-date-section" id="birthday-date">
+    <div class="birthday-date-glow"></div>
+    <div class="container">
+      <p class="section-eyebrow" data-i18n="birthdateEyebrow">A Cosmic Event</p>
+      <h2 class="section-title" data-i18n="birthdateTitle">The Day the Stars Aligned</h2>
+      <p class="section-sub" data-i18n="birthdateSub">On August 22, 2002, the universe received its brightest spark.
+        Here is the magic of that special day.</p>
+
+      <!-- Main Date Display with Premium Glassmorphism and Hover Orbits -->
+      <div class="cosmic-date-display">
+        <div class="date-orbit-ring ring-1"></div>
+        <div class="date-orbit-ring ring-2"></div>
+
+        <div class="date-card-grid">
+          <!-- Day Card -->
+          <div class="date-card-wrap reveal-on-scroll">
+            <div class="date-card" id="cardDay">
+              <div class="card-front">
+                <div class="card-glow"></div>
+                <span class="date-label" data-i18n="birthDayLabel">Day</span>
+                <span class="date-num">22</span>
+                <span class="date-desc" data-i18n="birthDayDesc">Thursday · Day of Warmth</span>
+              </div>
+              <div class="card-back">
+                <div class="card-glow"></div>
+                <i class="fa-solid fa-fire-flame-curved card-icon"></i>
+                <h4 data-i18n="dayBackTitle">The Cusp of Fire</h4>
+                <p data-i18n="dayBackText">Born on the transition of August, you carry the fiery passion of Leo, giving
+                  you a magnetic energy that lights up any room you walk into.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Month Card -->
+          <div class="date-card-wrap reveal-on-scroll">
+            <div class="date-card" id="cardMonth">
+              <div class="card-front">
+                <div class="card-glow"></div>
+                <span class="date-label" data-i18n="birthMonthLabel">Month</span>
+                <span class="date-num">08</span>
+                <span class="date-desc" data-i18n="birthMonthDesc">August · Golden Sun</span>
+              </div>
+              <div class="card-back">
+                <div class="card-glow"></div>
+                <i class="fa-solid fa-sun card-icon"></i>
+                <h4 data-i18n="monthBackTitle">August Sun</h4>
+                <p data-i18n="monthBackText">August represents abundance, strength, and vibrancy. Just like the summer
+                  sun, your heart is full of warmth, generosity, and kindness.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Year Card -->
+          <div class="date-card-wrap reveal-on-scroll">
+            <div class="date-card" id="cardYear">
+              <div class="card-front">
+                <div class="card-glow"></div>
+                <span class="date-label" data-i18n="birthYearLabel">Year</span>
+                <span class="date-num">2002</span>
+                <span class="date-desc" data-i18n="birthYearDesc">2002 · A Star is Born</span>
+              </div>
+              <div class="card-back">
+                <div class="card-glow"></div>
+                <i class="fa-solid fa-meteor card-icon"></i>
+                <h4 data-i18n="yearBackTitle">A Gift to Earth</h4>
+                <p data-i18n="yearBackText">2002 marked the arrival of a beautiful soul who would touch the lives of
+                  many. You have grown into an exceptional person, and the world is infinitely better with you in it.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Age / Time Elapsed Ticker -->
+      <div class="live-ticker-container reveal-on-scroll">
+        <h3 class="ticker-heading" data-i18n="tickerHeading">Time Elapsed Since That Magic Day</h3>
+        <div class="ticker-grid">
+          <div class="ticker-item">
+            <span class="ticker-val" id="tkYears">00</span>
+            <span class="ticker-label" data-i18n="years">Years</span>
+          </div>
+          <div class="ticker-item">
+            <span class="ticker-val" id="tkDays">00000</span>
+            <span class="ticker-label" data-i18n="days">Days</span>
+          </div>
+          <div class="ticker-item">
+            <span class="ticker-val" id="tkHours">000000</span>
+            <span class="ticker-label" data-i18n="hours">Hours</span>
+          </div>
+          <div class="ticker-item">
+            <span class="ticker-val" id="tkSeconds">00000000</span>
+            <span class="ticker-label" data-i18n="seconds">Seconds</span>
+          </div>
+        </div>
+        <p class="ticker-live-indicator"><span class="pulse-dot"></span> <span data-i18n="liveCounting">Counting
+            live</span></p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===== APPRECIATION SECTION ===== -->
+  <section class="section appreciation-section" id="appreciation">
+    <div class="container">
+      <p class="section-eyebrow" data-i18n="whyEyebrow"></p>
+      <h2 class="section-title" data-i18n="whyTitle">Why You're Special</h2>
+
+      <div class="appreciation-grid">
+        <div class="glow-card reveal-on-scroll">
+          <div class="glow-card-icon"><i class="fa-solid fa-heart"></i></div>
+          <h3 data-i18n="kindTitle">Your Kindness</h3>
+          <p data-i18n="kindText">You notice the small things — a hard day, a quiet mood — and you always show up with
+            exactly the warmth I need.</p>
+        </div>
+        <div class="glow-card reveal-on-scroll">
+          <div class="glow-card-icon"><i class="fa-solid fa-hands-holding"></i></div>
+          <h3 data-i18n="supportTitle">Your Support</h3>
+          <p data-i18n="supportText">Through every storm, you've been my steady anchor. There's no version of my story
+            that doesn't have you in it.</p>
+        </div>
+        <div class="glow-card reveal-on-scroll">
+          <div class="glow-card-icon"><i class="fa-solid fa-people-arrows"></i></div>
+          <h3 data-i18n="friendshipTitle">Your Friendship</h3>
+          <p data-i18n="friendshipText">A friendship like ours isn't built overnight — it's built in a thousand small
+            moments, and every one of them matters.</p>
+        </div>
+        <div class="glow-card reveal-on-scroll">
+          <div class="glow-card-icon"><i class="fa-solid fa-sun"></i></div>
+          <h3 data-i18n="positivityTitle">Your Positivity</h3>
+          <p data-i18n="positivityText">You find the silver lining before anyone else does, and somehow that light
+            always rubs off on me too.</p>
+        </div>
+        <div class="glow-card reveal-on-scroll">
+          <div class="glow-card-icon"><i class="fa-solid fa-camera-retro"></i></div>
+          <h3 data-i18n="memoriesTitle">Unforgettable Memories</h3>
+          <p data-i18n="memoriesText">From late-night talks to spontaneous trips, every memory with you is one I'll
+            treasure for the rest of my life.</p>
+        </div>
+        <div class="glow-card reveal-on-scroll">
+          <div class="glow-card-icon"><i class="fa-solid fa-star"></i></div>
+          <h3 data-i18n="youTitle">Simply You</h3>
+          <p data-i18n="youText">Out of everyone in the world, I'm endlessly grateful it's you who gets to call me their
+            best friend.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TIMELINE SECTION ===== -->
+  <section class="section timeline-section" id="timeline">
+    <div class="container">
+      <p class="section-eyebrow" data-i18n="timelineEyebrow">Our Story</p>
+      <h2 class="section-title" data-i18n="timelineTitle">Memory Timeline</h2>
+
+      <div class="timeline">
+        <div class="timeline-item reveal-on-scroll">
+          <div class="timeline-dot"><i class="fa-solid fa-handshake"></i></div>
+          <div class="timeline-content">
+            <span class="timeline-tag" data-i18n="tlFirstTag">Chapter One</span>
+            <h3 data-i18n="tlFirstTitle">First Meeting</h3>
+            <p data-i18n="tlFirstText">The day our paths crossed — neither of us knew it then, but it was the start of
+              something that would shape both our lives.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal-on-scroll">
+          <div class="timeline-dot"><i class="fa-solid fa-face-laugh-beam"></i></div>
+          <div class="timeline-content">
+            <span class="timeline-tag" data-i18n="tlFunnyTag">Chapter Two</span>
+            <h3 data-i18n="tlFunnyTitle">Funny Moments</h3>
+            <p data-i18n="tlFunnyText">The inside jokes nobody else gets, the laughs that left us in tears, the moments
+              we still bring up years later.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal-on-scroll">
+          <div class="timeline-dot"><i class="fa-solid fa-mountain-sun"></i></div>
+          <div class="timeline-content">
+            <span class="timeline-tag" data-i18n="tlAdvTag">Chapter Three</span>
+            <h3 data-i18n="tlAdvTitle">Adventures Together</h3>
+            <p data-i18n="tlAdvText">The trips, the spontaneous plans, the roads we took just because we could — every
+              adventure better because you were there.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal-on-scroll">
+          <div class="timeline-dot"><i class="fa-solid fa-photo-film"></i></div>
+          <div class="timeline-content">
+            <span class="timeline-tag" data-i18n="tlBestTag">Chapter Four</span>
+            <h3 data-i18n="tlBestTitle">Best Memories</h3>
+            <p data-i18n="tlBestText">The celebrations, the late-night talks, the quiet ordinary days that somehow
+              became the ones I remember most.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal-on-scroll">
+          <div class="timeline-dot"><i class="fa-solid fa-rocket"></i></div>
+          <div class="timeline-content">
+            <span class="timeline-tag" data-i18n="tlFutureTag">Next Chapter</span>
+            <h3 data-i18n="tlFutureTitle">Future Goals</h3>
+            <p data-i18n="tlFutureText">Here's to everything still ahead — new places, new milestones, and many more
+              birthdays to celebrate together.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY SECTION ===== -->
+  <section class="section gallery-section" id="gallery">
+    <div class="container">
+      <p class="section-eyebrow" data-i18n="galleryEyebrow">Snapshots</p>
+      <h2 class="section-title" data-i18n="galleryTitle">Photo Gallery</h2>
+
+      <div class="masonry-grid">
+        <div class="masonry-item reveal-on-scroll tall">
+          <img src="WhatsApp Image 2026-06-24 at 10.44.42 AM.jpeg" alt="Special Memory" loading="lazy">
+          <div class="masonry-overlay"><i class="fa-solid fa-expand"></i></div>
+        </div>
+        <div class="masonry-item reveal-on-scroll">
+          <img src="2.jpeg" alt="Celebration Moment" loading="lazy">
+          <div class="masonry-overlay"><i class="fa-solid fa-expand"></i></div>
+        </div>
+        <div class="masonry-item reveal-on-scroll tall">
+          <img src="3.jpeg" alt="Happy Smiles" loading="lazy">
+          <div class="masonry-overlay"><i class="fa-solid fa-expand"></i></div>
+        </div>
+        <div class="masonry-item reveal-on-scroll">
+          <img src="4.jpeg" alt="Laughter & Joy" loading="lazy">
+          <div class="masonry-overlay"><i class="fa-solid fa-expand"></i></div>
+        </div>
+        <div class="masonry-item reveal-on-scroll">
+          <img src="5.jpeg" alt="Best Friends" loading="lazy">
+          <div class="masonry-overlay"><i class="fa-solid fa-expand"></i></div>
+        </div>
+        <div class="masonry-item reveal-on-scroll tall">
+          <img src="6.jpeg" alt="Fun Times" loading="lazy">
+          <div class="masonry-overlay"><i class="fa-solid fa-expand"></i></div>
+        </div>
+        <div class="masonry-item reveal-on-scroll">
+          <img src="7.jpeg" alt="Perfect Day" loading="lazy">
+          <div class="masonry-overlay"><i class="fa-solid fa-expand"></i></div>
+        </div>
+        <div class="masonry-item reveal-on-scroll tall">
+          <img src="8.jpeg" alt="Unforgettable" loading="lazy">
+          <div class="masonry-overlay"><i class="fa-solid fa-expand"></i></div>
+        </div>
+        <div class="masonry-item reveal-on-scroll">
+          <img src="9.jpeg" alt="Togetherness" loading="lazy">
+          <div class="masonry-overlay"><i class="fa-solid fa-expand"></i></div>
+        </div>
+        <div class="masonry-item reveal-on-scroll">
+          <img src="10.jpeg" alt="Birthday Magic" loading="lazy">
+          <div class="masonry-overlay"><i class="fa-solid fa-expand"></i></div>
+        </div>
+        <div class="masonry-item reveal-on-scroll tall">
+          <img src="11.jpeg" alt="Golden Moments" loading="lazy">
+          <div class="masonry-overlay"><i class="fa-solid fa-expand"></i></div>
+        </div>
+        <div class="masonry-item reveal-on-scroll">
+          <img src="12.jpeg" alt="Smile Always" loading="lazy">
+          <div class="masonry-overlay"><i class="fa-solid fa-expand"></i></div>
+        </div>
+        <div class="masonry-item reveal-on-scroll tall">
+          <img src="13.jpeg" alt="Adventure Spirit" loading="lazy">
+          <div class="masonry-overlay"><i class="fa-solid fa-expand"></i></div>
+        </div>
+        <div class="masonry-item reveal-on-scroll">
+          <img src="14.jpeg" alt="Cherished Days" loading="lazy">
+          <div class="masonry-overlay"><i class="fa-solid fa-expand"></i></div>
+        </div>
+        <div class="masonry-item reveal-on-scroll">
+          <img src="15.jpeg" alt="Beautiful Times" loading="lazy">
+          <div class="masonry-overlay"><i class="fa-solid fa-expand"></i></div>
+        </div>
+        <div class="masonry-item reveal-on-scroll tall">
+          <img src="16.jpeg" alt="Forever Friends" loading="lazy">
+          <div class="masonry-overlay"><i class="fa-solid fa-expand"></i></div>
+        </div>
+        <div class="masonry-item reveal-on-scroll">
+          <img src="17.jpeg" alt="True Connection" loading="lazy">
+          <div class="masonry-overlay"><i class="fa-solid fa-expand"></i></div>
+        </div>
+        <div class="masonry-item reveal-on-scroll tall">
+          <img src="18.jpeg" alt="Endless Joy" loading="lazy">
+          <div class="masonry-overlay"><i class="fa-solid fa-expand"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <img src="" alt="" id="lightboxImg">
+  </div>
+
+  <!-- ===== LETTER SECTION ===== -->
+  <section class="section letter-section" id="letter">
+    <div class="container">
+      <p class="section-eyebrow" data-i18n="letterEyebrow">From The Heart</p>
+      <h2 class="section-title" data-i18n="letterTitle">A Letter, Just For You</h2>
+
+      <div class="envelope-wrap">
+        <div class="envelope" id="envelope">
+          <div class="envelope-back"></div>
+          <div class="envelope-letter">
+            <div class="letter-decoration">✦</div>
+            <p class="letter-greeting" data-i18n="letterGreeting">My Dearest Friend,</p>
+            <p class="letter-body" data-i18n="letterBody">
+              Happy Birthday, my best friend. Thank you for being part of my life, supporting me through every
+              challenge,
+              and creating countless unforgettable memories. I wish you happiness, success, health, and endless joy.
+              May all your dreams come true.
+            </p>
+            <p class="letter-signoff" data-i18n="letterSignoff">With all my love,</p>
+            <p class="letter-signature" data-i18n="letterSignature">Your Best Friend</p>
+            <div class="letter-decoration bottom">✦</div>
+          </div>
+          <div class="envelope-flap"></div>
+          <div class="envelope-front"></div>
+          <div class="envelope-seal" id="envelopeSeal"><i class="fa-solid fa-heart"></i></div>
+        </div>
+        <p class="envelope-hint" id="envelopeHint" data-i18n="envelopeHint">Tap the envelope to open your letter</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SURPRISE SECTION ===== -->
+  <section class="section surprise-section" id="surprise">
+    <div class="container text-center">
+      <p class="section-eyebrow" data-i18n="surpriseEyebrow">One Last Thing</p>
+      <h2 class="section-title" data-i18n="surpriseTitle">Your Surprise Awaits</h2>
+      <p class="section-sub" data-i18n="surpriseSub">A little something to make this birthday unforgettable.</p>
+
+      <button class="reveal-btn" id="revealBtn">
+        <span data-i18n="revealBtnText">Click To Reveal Your Surprise</span>
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+      </button>
+
+      <div class="surprise-message" id="surpriseMessage">
+        <i class="fa-solid fa-crown surprise-icon"></i>
+        <h3 data-i18n="surpriseMsgTitle">🎉 Happy Birthday, Beautiful Soul! 🎉</h3>
+        <p data-i18n="surpriseMsgText">
+          Today the universe celebrates someone truly one-of-a-kind. May this new year of your life be filled with
+          laughter, love, and every wish coming true. Here's to many more birthdays spent together!
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== INTERACTIVE CAKE SECTION ===== -->
+  <section class="section cake-section" id="cakeSection">
+    <div class="container text-center">
+      <p class="section-eyebrow" data-i18n="cakeEyebrow">Make A Wish</p>
+      <h2 class="section-title" data-i18n="cakeTitle">Blow Out The Candles</h2>
+      <p class="section-sub" data-i18n="cakeSub">Close your eyes, make a wish, and blow out the candles below.</p>
+
+      <div class="big-cake-wrap">
+        <div class="cake-illustration big" id="bigCake">
+          <div class="flame f1"></div>
+          <div class="flame f2"></div>
+          <div class="flame f3"></div>
+          <div class="smoke s1"></div>
+          <div class="smoke s2"></div>
+          <div class="smoke s3"></div>
+
+          <div class="candle c1">
+            <div class="candle-top"></div>
+            <div class="candle-drip"></div>
+            <div class="wick"></div>
+          </div>
+          <div class="candle c2">
+            <div class="candle-top"></div>
+            <div class="candle-drip"></div>
+            <div class="wick"></div>
+          </div>
+          <div class="candle c3">
+            <div class="candle-top"></div>
+            <div class="candle-drip"></div>
+            <div class="wick"></div>
+          </div>
+
+          <div class="cake-top">
+            <div class="tier-top">
+              <div class="cream-dollop c-d1"><svg viewBox="0 0 20 20">
+                  <use href="#svg-cream" />
+                </svg></div>
+              <div class="cream-dollop c-d2"><svg viewBox="0 0 20 20">
+                  <use href="#svg-cream" />
+                </svg></div>
+              <div class="cream-dollop c-d3"><svg viewBox="0 0 20 20">
+                  <use href="#svg-cream" />
+                </svg></div>
+            </div>
+            <div class="tier-front"></div>
+            <div class="tier-drips">
+              <svg class="drip-svg" viewBox="0 0 100 30" preserveAspectRatio="none">
+                <path
+                  d="M 0,0 L 100,0 L 100,8 C 95,8 94,18 92,18 C 90,18 89,8 84,8 C 79,8 78,24 76,24 C 74,24 73,8 68,8 C 63,8 62,14 60,14 C 58,14 57,8 52,8 C 47,8 46,28 44,28 C 42,28 41,8 36,8 C 31,8 30,18 28,18 C 26,18 25,8 20,8 C 15,8 14,22 12,22 C 10,22 9,8 4,8 L 0,8 Z"
+                  fill="url(#top-drip-grad)" />
+              </svg>
+            </div>
+          </div>
+          <div class="cake-middle">
+            <div class="tier-top">
+              <div class="strawberry s1"><svg viewBox="0 0 24 28">
+                  <use href="#svg-strawberry" />
+                </svg></div>
+              <div class="strawberry s2"><svg viewBox="0 0 24 28">
+                  <use href="#svg-strawberry" />
+                </svg></div>
+            </div>
+            <div class="tier-front"></div>
+            <div class="tier-drips">
+              <svg class="drip-svg" viewBox="0 0 100 30" preserveAspectRatio="none">
+                <path
+                  d="M 0,0 L 100,0 L 100,8 C 95,8 94,18 92,18 C 90,18 89,8 84,8 C 79,8 78,24 76,24 C 74,24 73,8 68,8 C 63,8 62,14 60,14 C 58,14 57,8 52,8 C 47,8 46,28 44,28 C 42,28 41,8 36,8 C 31,8 30,18 28,18 C 26,18 25,8 20,8 C 15,8 14,22 12,22 C 10,22 9,8 4,8 L 0,8 Z"
+                  fill="url(#middle-drip-grad)" />
+              </svg>
+            </div>
+          </div>
+          <div class="cake-base">
+            <div class="tier-top"></div>
+            <div class="tier-front">
+              <div class="gold-flakes"></div>
+            </div>
+            <div class="tier-drips">
+              <svg class="drip-svg" viewBox="0 0 100 30" preserveAspectRatio="none">
+                <path
+                  d="M 0,0 L 100,0 L 100,8 C 95,8 94,18 92,18 C 90,18 89,8 84,8 C 79,8 78,24 76,24 C 74,24 73,8 68,8 C 63,8 62,14 60,14 C 58,14 57,8 52,8 C 47,8 46,28 44,28 C 42,28 41,8 36,8 C 31,8 30,18 28,18 C 26,18 25,8 20,8 C 15,8 14,22 12,22 C 10,22 9,8 4,8 L 0,8 Z"
+                  fill="url(#base-drip-grad)" />
+              </svg>
+            </div>
+          </div>
+          <div class="cake-plate">
+            <div class="plate-top"></div>
+            <div class="plate-base"></div>
+          </div>
+        </div>
+      </div>
+
+      <button class="blow-btn" id="blowBtn" data-i18n="blowBtnText">Blow Candles <i
+          class="fa-solid fa-wind"></i></button>
+
+      <div class="wish-message" id="wishMessage" data-i18n="wishMessage">
+        ✨ Your wish has been sent into the universe — may it come true! ✨
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS SECTION ===== -->
+  <section class="section testimonials-section" id="testimonials">
+    <div class="container">
+      <p class="section-eyebrow" data-i18n="testiEyebrow">Voices Of Love</p>
+      <h2 class="section-title" data-i18n="testiTitle">What Everyone's Saying</h2>
+
+      <div class="testimonials-grid">
+        <div class="testi-card reveal-on-scroll">
+          <i class="fa-solid fa-quote-left quote-icon"></i>
+          <p data-i18n="testi1">"You're the best friend anyone could ask for."</p>
+          <span class="testi-author" data-i18n="testi1author">— Someone who knows</span>
+        </div>
+        <div class="testi-card reveal-on-scroll">
+          <i class="fa-solid fa-quote-left quote-icon"></i>
+          <p data-i18n="testi2">"Thank you for always being there, through it all."</p>
+          <span class="testi-author" data-i18n="testi2author">— A grateful heart</span>
+        </div>
+        <div class="testi-card reveal-on-scroll">
+          <i class="fa-solid fa-quote-left quote-icon"></i>
+          <p data-i18n="testi3">"Wishing you endless happiness, today and always."</p>
+          <span class="testi-author" data-i18n="testi3author">— With love</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-hearts" id="footerHearts"></div>
+    <div class="container text-center">
+      <p class="footer-made" data-i18n="footerMade">Made with <i class="fa-solid fa-heart"></i> for My Best Friend</p>
+      <p class="footer-signature" data-i18n="footerSignature">— with endless gratitude, today and always</p>
+      <div class="footer-socials">
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#" aria-label="Send a message"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+      <p class="footer-copy">&copy; <span id="currentYear"></span> · <span data-i18n="footerCopy">Crafted as a
+          one-of-a-kind birthday gift</span></p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
